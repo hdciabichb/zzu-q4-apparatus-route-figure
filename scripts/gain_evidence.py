@@ -20,6 +20,11 @@ import os
 import re
 import sys
 from pathlib import Path
+try:
+    from textio import write_text_lf
+except ImportError:  # invoked from another working directory
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from textio import write_text_lf
 from typing import Any
 
 TEXT_SUFFIXES = {".txt", ".md", ".json", ".jsonl", ".csv", ".tsv", ".xml", ".yaml", ".yml"}
@@ -311,7 +316,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.write:
         skill_result["gain_evidence"] = evidence
         try:
-            result_path.write_text(json.dumps(skill_result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            write_text_lf(result_path, json.dumps(skill_result, ensure_ascii=False, indent=2) + "\n")
             evidence["written_to"] = str(result_path)
         except OSError as exc:
             print(json.dumps({"status": "write_failed", "error": str(exc)}, ensure_ascii=False))

@@ -30,6 +30,11 @@ import math
 import sys
 import unicodedata
 from pathlib import Path
+try:
+    from textio import write_text_lf
+except ImportError:  # invoked from another working directory
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from textio import write_text_lf
 from typing import Any
 
 # ---------------------------------------------------------------- typography
@@ -895,10 +900,10 @@ def main(argv: list[str] | None = None) -> int:
     outdir = Path(args.outdir)
     outdir.mkdir(parents=True, exist_ok=True)
     svg_path = outdir / f"{args.name}.svg"
-    svg_path.write_text(svg, encoding="utf-8")
+    write_text_lf(svg_path, svg)
     map_path = Path(args.content_map) if args.content_map else outdir / f"{args.name}.content_map.json"
     map_path.parent.mkdir(parents=True, exist_ok=True)
-    map_path.write_text(json.dumps(content_map, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(map_path, json.dumps(content_map, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"svg": str(svg_path), "content_map": str(map_path),
                       "element_count": len(ir["elements"]),
                       "connection_count": len(ir.get("connections") or []),

@@ -12,6 +12,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
+try:
+    from textio import write_text_lf
+except ImportError:  # invoked from another working directory
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from textio import write_text_lf
 from typing import Any
 
 
@@ -172,7 +177,7 @@ def main() -> int:
         report = validate(payload)
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(out, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"status": report["status"], "errors": len(report.get("errors", [])),
                       "warnings": len(report.get("warnings", [])), "report": str(out)}, ensure_ascii=False))
     return 0 if report["status"] == "pass" else 1

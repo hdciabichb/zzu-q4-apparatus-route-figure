@@ -26,6 +26,11 @@ import tempfile
 import unicodedata
 import zlib
 from pathlib import Path
+try:
+    from textio import write_text_lf
+except ImportError:  # invoked from another working directory
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from textio import write_text_lf
 from typing import Any
 from xml.etree import ElementTree as ET
 
@@ -943,7 +948,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if args.report:
             Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-            Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            write_text_lf(Path(args.report), json.dumps(report, ensure_ascii=False, indent=2) + "\n")
         return 0
 
     if not args.input:
@@ -956,7 +961,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, ensure_ascii=False, indent=2))
         if args.report:
             Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-            Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            write_text_lf(Path(args.report), json.dumps(report, ensure_ascii=False, indent=2) + "\n")
         return 0 if report.get("status") == "pass" else 1
 
     if not (args.png or args.pdf):
@@ -979,7 +984,7 @@ def main(argv: list[str] | None = None) -> int:
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.report:
         Path(args.report).parent.mkdir(parents=True, exist_ok=True)
-        Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        write_text_lf(Path(args.report), json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     return 0 if report["status"] == "pass" else 1
 
 

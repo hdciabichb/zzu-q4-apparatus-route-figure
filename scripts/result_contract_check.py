@@ -18,6 +18,11 @@ import json
 import re
 import sys
 from pathlib import Path
+try:
+    from textio import write_text_lf
+except ImportError:  # invoked from another working directory
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from textio import write_text_lf
 from typing import Any
 
 
@@ -254,7 +259,7 @@ def main(argv: list[str] | None = None) -> int:
         report = {"status": "fail", "mode": "input_error", "error": f"{type(exc).__name__}: {exc}", "errors": []}
     output = Path(args.out)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(output, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"status": report.get("status"), "mode": report.get("mode"),
                       "error_count": report.get("error_count"), "report": str(output)}, ensure_ascii=False))
     return 0 if report.get("status") == "pass" else 1

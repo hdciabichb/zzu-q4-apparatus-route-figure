@@ -22,6 +22,11 @@ import sys
 import unicodedata
 from collections import Counter
 from pathlib import Path
+try:
+    from textio import write_text_lf
+except ImportError:  # invoked from another working directory
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from textio import write_text_lf
 from typing import Any
 from xml.etree import ElementTree as ET
 
@@ -588,7 +593,7 @@ def main(argv: list[str] | None = None) -> int:
     except VerificationError as exc:
         report = {"status": "fail", "error": str(exc), "fail_count": 1}
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(output, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"report": str(output), "status": report.get("status"),
                       "fail_count": report.get("fail_count"),
                       "changed_count": report.get("changed_count")}, ensure_ascii=False))

@@ -13,6 +13,11 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+try:
+    from textio import write_text_lf
+except ImportError:  # invoked from another working directory
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from textio import write_text_lf
 from typing import Any
 
 
@@ -63,7 +68,7 @@ def main() -> int:
         return 1
     output = Path(args.out)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_text_lf(output, json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({"status": "pass", "input_sha256": report["input_sha256"],
                       "file_count": report["file_count"], "total_bytes": report["total_bytes"],
                       "report": str(output)}, ensure_ascii=False))
