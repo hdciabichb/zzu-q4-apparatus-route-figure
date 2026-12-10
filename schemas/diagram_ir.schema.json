@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:apparatus-route-figure:diagram-ir:1",
+  "title": "Apparatus and technical-route intermediate representation",
+  "type": "object",
+  "required": ["diagram_type", "elements", "connections"],
+  "properties": {
+    "diagram_type": {"enum": ["apparatus", "technical_route"]},
+    "case_id": {"type": ["string", "null"]},
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["element_id", "kind", "label", "source", "evidence"],
+        "properties": {
+          "element_id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["part", "stage", "milestone", "decision", "material", "instrument", "other"]},
+          "label": {"type": "string", "minLength": 1},
+          "quantity": {"type": ["number", "string", "null"]},
+          "parameters": {"type": "object"},
+          "interfaces": {"type": "array", "items": {"type": "object"}},
+          "inputs": {"type": "array", "items": {"type": ["string", "object"]}},
+          "outputs": {"type": "array", "items": {"type": ["string", "object"]}},
+          "sequence_status": {"enum": ["established", "undetermined", "not_applicable"]},
+          "sequence_index": {"type": ["integer", "null"], "minimum": 1},
+          "sequence_basis": {"type": ["string", "null"]},
+          "source": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1, "maxLength": 30}
+        },
+        "additionalProperties": true
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["element_id", "direction_status", "connection_kind", "flow_type", "source", "evidence"],
+        "properties": {
+          "element_id": {"type": "string", "minLength": 1},
+          "direction_status": {"enum": ["explicit", "undetermined"]},
+          "from_element_id": {"type": "string", "minLength": 1},
+          "to_element_id": {"type": "string", "minLength": 1},
+          "endpoints": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "string", "minLength": 1}},
+          "connection_kind": {"type": "string", "minLength": 1},
+          "flow_type": {"enum": ["material", "energy", "information", "unknown"]},
+          "label": {"type": ["string", "null"]},
+          "source": {"type": "string", "minLength": 1},
+          "evidence": {"type": "string", "minLength": 1, "maxLength": 30}
+        },
+        "additionalProperties": true
+      }
+    },
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "unresolved_items": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": true
+}

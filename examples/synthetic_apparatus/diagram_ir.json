@@ -1,0 +1,24 @@
+{
+  "diagram_type": "apparatus",
+  "case_id": "synthetic-apparatus-demo",
+  "title": "实验装置结构示意（合成示例）",
+  "subtitle": "全部图元均来自下方来源文本；来源未说明的部件、管线与方向一律不画",
+  "elements": [
+    {"element_id":"part-01","kind":"instrument","label":"质量流量计","quantity":1,"parameters":{"量程":"0–200 sccm"},"interfaces":[],"source":"source.txt，第6行","evidence":"质量流量计量程 0–200 sccm"},
+    {"element_id":"part-02","kind":"part","label":"石英管反应器","quantity":1,"parameters":{"内径":"40 mm"},"interfaces":[],"source":"source.txt，第2行","evidence":"氮气经质量流量计进入石英管反应器"},
+    {"element_id":"part-03","kind":"part","label":"管式炉","quantity":1,"parameters":{},"interfaces":[],"source":"source.txt，第3行","evidence":"石英管反应器置于管式炉中"},
+    {"element_id":"part-04","kind":"part","label":"冷阱","quantity":1,"parameters":{},"interfaces":[],"source":"source.txt，第4行","evidence":"尾气连接冷阱"},
+    {"element_id":"part-05","kind":"part","label":"尾气吸收瓶","quantity":2,"parameters":{},"interfaces":[],"source":"source.txt，第5行","evidence":"冷阱后接两个尾气吸收瓶"}
+  ],
+  "connections": [
+    {"element_id":"edge-01","direction_status":"explicit","from_element_id":"part-01","to_element_id":"part-02","connection_kind":"气路","flow_type":"material","label":"氮气","source":"source.txt，第2行","evidence":"氮气经质量流量计进入石英管反应器"},
+    {"element_id":"edge-02","direction_status":"explicit","from_element_id":"part-04","to_element_id":"part-05","connection_kind":"气路","flow_type":"material","label":"经冷阱后气体","source":"source.txt，第5行","evidence":"冷阱后接两个尾气吸收瓶"},
+    {"element_id":"edge-03","direction_status":"undetermined","endpoints":["part-02","part-04"],"connection_kind":"气路","flow_type":"material","label":"尾气连接（方向未说明）","source":"source.txt，第4行","evidence":"尾气连接冷阱"},
+    {"element_id":"edge-04","direction_status":"undetermined","endpoints":["part-03","part-02"],"connection_kind":"热","flow_type":"energy","label":"加热（仅位置关系）","source":"source.txt，第3行","evidence":"石英管反应器置于管式炉中"}
+  ],
+  "assumptions": [],
+  "unresolved_items": [
+    {"item":"尾气与冷阱的连接方向","status":"来源未说明，按无箭头连接处理"},
+    {"item":"管式炉与反应器的热流方向","status":"来源只说明位置关系，未说明热流方向"}
+  ]
+}

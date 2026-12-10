@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+build/
+dist/
+.venv/
+venv/
+
+# local run artefacts
+out/
+*.png
+*.pdf
+!examples/**/*.png
+!examples/**/*.pdf
+renderer_probe.json
+verify_report.json
+render_report.json
+
+.DS_Store
+Thumbs.db

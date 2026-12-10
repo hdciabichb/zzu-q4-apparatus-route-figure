@@ -1,0 +1,106 @@
+{
+  "case_id": "synthetic-route-demo",
+  "status": "example_only",
+  "status_note": "合成示例本地运行结果；不代表 Bohrium/Harbor 正式案例或平台得分。",
+  "figure_svg": "figure.svg",
+  "figure_png": "figure.png",
+  "figure_pdf": "figure.pdf",
+  "content_map": [
+    {
+      "element_id": "stage-01",
+      "text": "文献调研与方案设计 输出：实验方案",
+      "source": "source.txt，第2行",
+      "evidence": "第1步 开展文献调研，确定实验方案",
+      "meaning": "文献调研与方案设计"
+    },
+    {
+      "element_id": "stage-02",
+      "text": "材料合成与表征 输入：实验方案 输出：样品A",
+      "source": "source.txt，第3行",
+      "evidence": "第2步 完成材料合成与表征，得到样品A",
+      "meaning": "材料合成与表征"
+    },
+    {
+      "element_id": "stage-03",
+      "text": "表征结果是否达标 输入：样品A",
+      "source": "source.txt，第4行",
+      "evidence": "判断表征结果是否达标",
+      "meaning": "表征结果是否达标"
+    },
+    {
+      "element_id": "stage-04",
+      "text": "体内外功能评价 输入：样品A 输出：评价数据",
+      "source": "source.txt，第5行",
+      "evidence": "开展体内外功能评价，形成评价数据",
+      "meaning": "体内外功能评价"
+    },
+    {
+      "element_id": "milestone-01",
+      "text": "阶段里程碑：数据定稿 输入：评价数据",
+      "source": "source.txt，第6行",
+      "evidence": "形成阶段里程碑：数据定稿",
+      "meaning": "阶段里程碑：数据定稿"
+    },
+    {
+      "element_id": "edge-01",
+      "text": "实验方案",
+      "source": "source.txt，第2行",
+      "evidence": "第1步 开展文献调研，确定实验方案",
+      "meaning": "阶段依赖 / information"
+    },
+    {
+      "element_id": "edge-02",
+      "text": "样品A",
+      "source": "source.txt，第3行",
+      "evidence": "第2步 完成材料合成与表征，得到样品A",
+      "meaning": "阶段依赖 / material"
+    },
+    {
+      "element_id": "edge-03",
+      "text": "达标",
+      "source": "source.txt，第4行",
+      "evidence": "判断表征结果是否达标",
+      "meaning": "阶段依赖 / information"
+    },
+    {
+      "element_id": "edge-04",
+      "text": "不达标，返回优化",
+      "source": "source.txt，第4行",
+      "evidence": "不达标则返回第2步优化",
+      "meaning": "回环 / material"
+    },
+    {
+      "element_id": "edge-05",
+      "text": "评价数据",
+      "source": "source.txt，第5行",
+      "evidence": "开展体内外功能评价，形成评价数据",
+      "meaning": "阶段依赖 / information"
+    }
+  ],
+  "verify_status": "pass",
+  "render_formats": [
+    "png",
+    "pdf"
+  ],
+  "render_evidence": {
+    "canvas_px": [
+      760,
+      1410
+    ],
+    "png_px": [
+      2375,
+      4407
+    ],
+    "png_dpi": 300,
+    "pdf_text_chars": 238,
+    "renderer_png": "resvg-py",
+    "renderer_pdf": "pymupdf-svg",
+    "environment_note": "本地 Windows 环境无 fontconfig/CairoSVG，导出由自包含后端完成；正式容器按 --probe 结果选择渲染器。"
+  },
+  "exceptions": [
+    {
+      "kind": "environment",
+      "detail": "本机无 fc-match，字体覆盖由 scripts/font_probe.py 直接解析 cmap 验证。"
+    }
+  ]
+}

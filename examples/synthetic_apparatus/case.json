@@ -1,0 +1,17 @@
+{
+  "case_id": "synthetic-apparatus-demo",
+  "output_contract": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["case_id", "status", "figure_svg", "content_map", "verify_status", "render_formats"],
+    "properties": {
+      "case_id": {"type": "string"},
+      "status": {"type": "string"},
+      "figure_svg": {"type": "string"},
+      "content_map": {"type": "array"},
+      "verify_status": {"type": "string", "enum": ["pass", "fail"]},
+      "render_formats": {"type": "array", "items": {"type": "string", "enum": ["png", "pdf"]}}
+    },
+    "additionalProperties": true
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "diagram_type": "technical_route",
+  "case_id": "synthetic-route-demo",
+  "title": "研究技术路线（合成示例）",
+  "subtitle": "阶段编号与先后关系全部来自来源文本的步骤编号，未补造判断节点或终点",
+  "elements": [
+    {"element_id":"stage-01","kind":"stage","label":"文献调研与方案设计","sequence_status":"established","sequence_index":1,"sequence_basis":"来源写明「第1步」","inputs":[],"outputs":["实验方案"],"source":"source.txt，第2行","evidence":"第1步 开展文献调研，确定实验方案"},
+    {"element_id":"stage-02","kind":"stage","label":"材料合成与表征","sequence_status":"established","sequence_index":2,"sequence_basis":"来源写明「第2步」","inputs":["实验方案"],"outputs":["样品A"],"source":"source.txt，第3行","evidence":"第2步 完成材料合成与表征，得到样品A"},
+    {"element_id":"stage-03","kind":"decision","label":"表征结果是否达标","sequence_status":"established","sequence_index":3,"sequence_basis":"来源写明「第3步」","inputs":["样品A"],"outputs":[],"source":"source.txt，第4行","evidence":"判断表征结果是否达标"},
+    {"element_id":"stage-04","kind":"stage","label":"体内外功能评价","sequence_status":"established","sequence_index":4,"sequence_basis":"来源写明「第4步」","inputs":["样品A"],"outputs":["评价数据"],"source":"source.txt，第5行","evidence":"开展体内外功能评价，形成评价数据"},
+    {"element_id":"milestone-01","kind":"milestone","label":"阶段里程碑：数据定稿","sequence_status":"established","sequence_index":5,"sequence_basis":"来源写明「第5步」","inputs":["评价数据"],"outputs":[],"source":"source.txt，第6行","evidence":"形成阶段里程碑：数据定稿"}
+  ],
+  "connections": [
+    {"element_id":"edge-01","direction_status":"explicit","from_element_id":"stage-01","to_element_id":"stage-02","connection_kind":"阶段依赖","flow_type":"information","label":"实验方案","source":"source.txt，第2行","evidence":"第1步 开展文献调研，确定实验方案"},
+    {"element_id":"edge-02","direction_status":"explicit","from_element_id":"stage-02","to_element_id":"stage-03","connection_kind":"阶段依赖","flow_type":"material","label":"样品A","source":"source.txt，第3行","evidence":"第2步 完成材料合成与表征，得到样品A"},
+    {"element_id":"edge-03","direction_status":"explicit","from_element_id":"stage-03","to_element_id":"stage-04","connection_kind":"阶段依赖","flow_type":"information","label":"达标","source":"source.txt，第4行","evidence":"判断表征结果是否达标"},
+    {"element_id":"edge-04","direction_status":"explicit","from_element_id":"stage-03","to_element_id":"stage-02","connection_kind":"回环","flow_type":"material","label":"不达标，返回优化","source":"source.txt，第4行","evidence":"不达标则返回第2步优化"},
+    {"element_id":"edge-05","direction_status":"explicit","from_element_id":"stage-04","to_element_id":"milestone-01","connection_kind":"阶段依赖","flow_type":"information","label":"评价数据","source":"source.txt，第5行","evidence":"开展体内外功能评价，形成评价数据"}
+  ],
+  "assumptions": [],
+  "unresolved_items": [
+    {"item":"判断节点的否分支终点","status":"来源只说明返回第2步，未给出终止条件，故不画终点"}
+  ]
+}

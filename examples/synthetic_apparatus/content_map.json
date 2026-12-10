@@ -1,0 +1,65 @@
+[
+  {
+    "element_id": "part-01",
+    "text": "质量流量计 量程：0–200 sccm",
+    "source": "source.txt，第6行",
+    "evidence": "质量流量计量程 0–200 sccm",
+    "meaning": "质量流量计"
+  },
+  {
+    "element_id": "part-02",
+    "text": "石英管反应器 内径：40 mm",
+    "source": "source.txt，第2行",
+    "evidence": "氮气经质量流量计进入石英管反应器",
+    "meaning": "石英管反应器"
+  },
+  {
+    "element_id": "part-03",
+    "text": "管式炉",
+    "source": "source.txt，第3行",
+    "evidence": "石英管反应器置于管式炉中",
+    "meaning": "管式炉"
+  },
+  {
+    "element_id": "part-04",
+    "text": "冷阱",
+    "source": "source.txt，第4行",
+    "evidence": "尾气连接冷阱",
+    "meaning": "冷阱"
+  },
+  {
+    "element_id": "part-05",
+    "text": "尾气吸收瓶 ×2",
+    "source": "source.txt，第5行",
+    "evidence": "冷阱后接两个尾气吸收瓶",
+    "meaning": "尾气吸收瓶"
+  },
+  {
+    "element_id": "edge-01",
+    "text": "氮气",
+    "source": "source.txt，第2行",
+    "evidence": "氮气经质量流量计进入石英管反应器",
+    "meaning": "气路 / material"
+  },
+  {
+    "element_id": "edge-02",
+    "text": "经冷阱后气体",
+    "source": "source.txt，第5行",
+    "evidence": "冷阱后接两个尾气吸收瓶",
+    "meaning": "气路 / material"
+  },
+  {
+    "element_id": "edge-03",
+    "text": "尾气连接（方向未说明）",
+    "source": "source.txt，第4行",
+    "evidence": "尾气连接冷阱",
+    "meaning": "气路 / material"
+  },
+  {
+    "element_id": "edge-04",
+    "text": "加热（仅位置关系）",
+    "source": "source.txt，第3行",
+    "evidence": "石英管反应器置于管式炉中",
+    "meaning": "热 / energy"
+  }
+]
