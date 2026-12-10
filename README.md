@@ -15,7 +15,7 @@
 ├── PROVENANCE.md
 ├── CHANGELOG.md
 ├── VERSION
-├── MANIFEST.sha256
+├── MANIFEST.txt
 ├── schemas/
 │   └── diagram_ir.schema.json
 ├── examples/

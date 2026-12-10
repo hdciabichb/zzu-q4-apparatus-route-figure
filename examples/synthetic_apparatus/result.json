@@ -143,37 +143,37 @@
     },
     "source_manifest": [
       {
-        "path": "examples\\synthetic_apparatus\\case.json",
+        "path": "examples/synthetic_apparatus/case.json",
         "sha256": "dd049085654c3d5a14e813a8621892a941bc28a3bec4091e20385c05e898cfe7",
         "bytes": 637,
         "read_status": "ok"
       },
       {
-        "path": "examples\\synthetic_apparatus\\content_map.json",
+        "path": "examples/synthetic_apparatus/content_map.json",
         "sha256": "76f66b3553ddf86a2056a77a08d0a0064d91899d8c71a14e2badd44d7da629ca",
         "bytes": 1856,
         "read_status": "ok"
       },
       {
-        "path": "examples\\synthetic_apparatus\\diagram_ir.json",
+        "path": "examples/synthetic_apparatus/diagram_ir.json",
         "sha256": "836f7446284b62451f8a8ad2cd22e30d5f2c2ce3af8d804bb1406e7f995aa16f",
         "bytes": 2628,
         "read_status": "ok"
       },
       {
-        "path": "examples\\synthetic_apparatus\\EXAMPLE.md",
+        "path": "examples/synthetic_apparatus/EXAMPLE.md",
         "sha256": "fcadd6268f64ec59f79c47a3f7db11aafddffeaf9ac400cea89a8b5545b4a104",
         "bytes": 2450,
         "read_status": "ok"
       },
       {
-        "path": "examples\\synthetic_apparatus\\result.json",
+        "path": "examples/synthetic_apparatus/result.json",
         "sha256": "5e93b63d26077d65bc76cd2b4424648f9ff00d44492770ea263d0f994a8a782b",
         "bytes": 2942,
         "read_status": "ok"
       },
       {
-        "path": "examples\\synthetic_apparatus\\source.txt",
+        "path": "examples/synthetic_apparatus/source.txt",
         "sha256": "0d218f576ad516eb4d06d8e1f03744fecf3aad8b9cc156a89ecfce406492728e",
         "bytes": 310,
         "read_status": "ok"
