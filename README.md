@@ -14,7 +14,7 @@
 ├── LOCAL_TEST_RESULTS.txt
 ├── PROVENANCE.md
 ├── CHANGELOG.md
-├── VERSION
+├── VERSION.txt
 ├── MANIFEST.txt
 ├── schemas/
 │   └── diagram_ir.schema.json
